@@ -7,9 +7,7 @@ Disallow: /_next/
 Disallow: /private/
 
 # Specify sitemap location
-Sitemap: https://tryllekenneth.dk/sitemap.xml
-Sitemap: https://tryllekenneth.dk/da/sitemap.xml
-Sitemap: https://tryllekenneth.dk/en/sitemap.xml
+Sitemap: https://www.tryllekenneth.dk/sitemap.xml
 
 # Crawl-delay settings (respectful crawling)
 Crawl-delay: 0.5

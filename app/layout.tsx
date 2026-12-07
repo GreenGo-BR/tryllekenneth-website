@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   applicationName: 'TrylleKenneth',
   referrer: 'strict-origin-when-cross-origin',
   keywords: ['magician', 'magic', 'Copenhagen', 'entertainment', 'event', 'corporate event', 'wedding', 'close-up magic', 'magical entertainment', 'children magic'],
-  authors: [{ name: 'Kenneth', url: 'https://tryllekenneth.dk' }],
+  authors: [{ name: 'Kenneth', url: 'https://www.tryllekenneth.dk' }],
   creator: 'Kenneth - Magician',
   icons: {
     icon: [
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
-  metadataBase: new URL('https://tryllekenneth.dk'),
+  metadataBase: new URL('https://www.tryllekenneth.dk'),
   openGraph: {
     title: 'TrylleKenneth - Professional Magician in Copenhagen | Magical Entertainment',
     description: 'Professional magical entertainment for corporate events, children\'s birthday parties and celebrations in Copenhagen and throughout Denmark',
@@ -59,17 +59,17 @@ export const metadata: Metadata = {
     locale: 'en_US',
     alternateLocale: ['da_DK'],
     siteName: 'TrylleKenneth',
-    url: 'https://tryllekenneth.dk',
+    url: 'https://www.tryllekenneth.dk',
     images: [
       {
-        url: 'https://tryllekenneth.dk/og-image-1200x630.png',
+        url: 'https://www.tryllekenneth.dk/og-image-1200x630.png',
         width: 1200,
         height: 630,
         alt: 'TrylleKenneth - Professional magician and entertainer in Copenhagen',
         type: 'image/png',
       },
       {
-        url: 'https://tryllekenneth.dk/og-image-800x420.png',
+        url: 'https://www.tryllekenneth.dk/og-image-800x420.png',
         width: 800,
         height: 420,
         alt: 'TrylleKenneth - Magical entertainment for events',
@@ -81,15 +81,15 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'TrylleKenneth - Professional Magician in Copenhagen',
     description: 'Magical entertainment for corporate events, weddings and celebrations',
-    images: ['https://tryllekenneth.dk/og-image-1200x630.png'],
+    images: ['https://www.tryllekenneth.dk/og-image-1200x630.png'],
     creator: '@tryllekenneth',
     site: '@tryllekenneth',
   },
   alternates: {
-    canonical: 'https://tryllekenneth.dk',
+    canonical: 'https://www.tryllekenneth.dk',
     languages: {
-      'da-DK': 'https://tryllekenneth.dk/da',
-      'en-US': 'https://tryllekenneth.dk/en',
+      'da-DK': 'https://www.tryllekenneth.dk/da',
+      'en-US': 'https://www.tryllekenneth.dk/en',
     },
   },
 }
@@ -100,31 +100,31 @@ const structuredData = {
   '@graph': [
     {
       '@type': 'Person',
-      '@id': 'https://tryllekenneth.dk/#person',
+      '@id': 'https://www.tryllekenneth.dk/#person',
       'name': 'Kenneth Sørensen',
       'givenName': 'Kenneth',
       'familyName': 'Sørensen',
-      'url': 'https://tryllekenneth.dk',
+      'url': 'https://www.tryllekenneth.dk',
       'email': 'kenneth@tryllekenneth.dk',
       'telephone': '+4540852728',
-      'image': 'https://tryllekenneth.dk/kenneth.jpg',
+      'image': 'https://www.tryllekenneth.dk/kenneth.jpg',
       'jobTitle': 'Professionel Tryllekunstner',
       'description': 'Professionel tryllekunstner og magiker i København med over 15 års erfaring inden for magisk underholdning og entertainment',
       'areaServed': 'DK',
       'knowsAbout': ['Magisk underholdning', 'Nærmagi', 'Børnetrylleri', 'Standup Magic', 'Event Entertainment'],
       'worksFor': {
         '@type': 'Organization',
-        '@id': 'https://tryllekenneth.dk/#organization'
+        '@id': 'https://www.tryllekenneth.dk/#organization'
       }
     },
     {
       '@type': 'LocalBusiness',
-      '@id': 'https://tryllekenneth.dk/#business',
+      '@id': 'https://www.tryllekenneth.dk/#business',
       'name': 'TrylleKenneth',
       'alternateName': ['TrylleKenneth', 'Kenneth Magiker', 'Kenneth Tryllekunstner'],
-      'image': 'https://tryllekenneth.dk/tryllekenneth-logo.png',
+      'image': 'https://www.tryllekenneth.dk/tryllekenneth-logo.png',
       'description': 'Professionel magisk underholdning til firmaarrangementer, bryllup, børnefødselsdage og events i København og hele Danmark',
-      'url': 'https://tryllekenneth.dk',
+      'url': 'https://www.tryllekenneth.dk',
       'email': 'kenneth@tryllekenneth.dk',
       'telephone': '+4540852728',
       'address': {
@@ -163,10 +163,10 @@ const structuredData = {
     },
     {
       '@type': 'EntertainmentBusiness',
-      '@id': 'https://tryllekenneth.dk/#entertainment',
+      '@id': 'https://www.tryllekenneth.dk/#entertainment',
       'name': 'TrylleKenneth - Magisk Underholdning',
       'businessType': 'Entertainment Service',
-      'url': 'https://tryllekenneth.dk',
+      'url': 'https://www.tryllekenneth.dk',
       'description': 'Magisk underholdning og event entertainment i Danmark',
       'offers': [
         {
@@ -193,9 +193,9 @@ const structuredData = {
     },
     {
       '@type': 'Organization',
-      '@id': 'https://tryllekenneth.dk/#organization',
+      '@id': 'https://www.tryllekenneth.dk/#organization',
       'name': 'TrylleKenneth',
-      'url': 'https://tryllekenneth.dk',
+      'url': 'https://www.tryllekenneth.dk',
       'email': 'kenneth@tryllekenneth.dk',
       'telephone': '+4540852728',
       'foundingDate': '2008',

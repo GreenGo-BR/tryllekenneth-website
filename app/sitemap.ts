@@ -1,61 +1,42 @@
 import { MetadataRoute } from 'next'
+import { ROUTES, routeUrl, type RouteKey } from '@/lib/seo-routes'
+
+// Every page in both languages, with the same URLs the pages declare as canonical.
+const pages: { key: RouteKey; priority: number; changeFrequency: 'weekly' | 'monthly' | 'yearly' }[] = [
+  { key: 'home', priority: 1.0, changeFrequency: 'weekly' },
+  { key: 'standup', priority: 0.9, changeFrequency: 'yearly' },
+  { key: 'closeup', priority: 0.9, changeFrequency: 'yearly' },
+  { key: 'children', priority: 0.9, changeFrequency: 'yearly' },
+  { key: 'birthday', priority: 0.9, changeFrequency: 'yearly' },
+  { key: 'weddings', priority: 0.85, changeFrequency: 'monthly' },
+  { key: 'corporate', priority: 0.85, changeFrequency: 'monthly' },
+  { key: 'christmas', priority: 0.85, changeFrequency: 'monthly' },
+  { key: 'santa', priority: 0.85, changeFrequency: 'monthly' },
+  { key: 'gallery', priority: 0.7, changeFrequency: 'monthly' },
+  { key: 'contact', priority: 0.8, changeFrequency: 'monthly' },
+  { key: 'faq', priority: 0.75, changeFrequency: 'monthly' },
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://tryllekenneth.dk'
-  const locales = ['da', 'en']
-  
-  // Core pages that exist in both locales with their path mappings
-  const corePages = [
-    { da: '', en: '', priority: 1.0, changeFreq: 'weekly' as const, name: 'Homepage' },
-    { da: '/services/standup', en: '/services/standup', priority: 0.9, changeFreq: 'yearly' as const, name: 'Stand-up Magic' },
-    { da: '/services/naermagi', en: '/services/closeup', priority: 0.9, changeFreq: 'yearly' as const, name: 'Close-up Magic' },
-    { da: '/services/boernetrylleri', en: '/services/childrens', priority: 0.9, changeFreq: 'yearly' as const, name: 'Children Magic' },
-    { da: '/services/boernefoedselsdag', en: '/services/birthday-parties', priority: 0.9, changeFreq: 'yearly' as const, name: 'Birthday Parties' },
-    { da: '/bryllupper', en: '/weddings', priority: 0.85, changeFreq: 'monthly' as const, name: 'Wedding Magic' },
-    { da: '/firmaarrangementer', en: '/corporate-events', priority: 0.85, changeFreq: 'monthly' as const, name: 'Corporate Events' },
-    { da: '/julefrokost', en: '/christmas-party', priority: 0.85, changeFreq: 'monthly' as const, name: 'Christmas Events' },
-    { da: '/galleri', en: '/gallery', priority: 0.7, changeFreq: 'monthly' as const, name: 'Gallery' },
-    { da: '/contact', en: '/contact', priority: 0.8, changeFreq: 'monthly' as const, name: 'Contact' },
-    { da: '/faq', en: '/faq', priority: 0.75, changeFreq: 'monthly' as const, name: 'FAQ' },
-  ]
+  const entries: MetadataRoute.Sitemap = []
 
-  // Generate sitemap entries with proper locale alternates
-  const sitemapEntries: MetadataRoute.Sitemap = []
-
-  corePages.forEach((page) => {
-    // Add entry for Danish version
-    sitemapEntries.push({
-      url: page.da === '' ? `${baseUrl}/da` : `${baseUrl}/da${page.da}`,
-      lastModified: new Date(),
-      changeFrequency: page.changeFreq,
-      priority: page.priority,
-      alternates: {
-        languages: {
-          'da': page.da === '' ? `${baseUrl}/da` : `${baseUrl}/da${page.da}`,
-          'en': page.en === '' ? `${baseUrl}/en` : `${baseUrl}/en${page.en}`,
-          'x-default': page.en === '' ? `${baseUrl}/en` : `${baseUrl}/en${page.en}`,
-        },
-      },
-    })
-
-    // Add entry for English version (avoid duplicates if paths are identical)
-    if (page.da !== page.en || page.en !== '') {
-      sitemapEntries.push({
-        url: page.en === '' ? `${baseUrl}/en` : `${baseUrl}/en${page.en}`,
+  for (const page of pages) {
+    if (!ROUTES[page.key]) continue
+    const languages = {
+      da: routeUrl(page.key, 'da'),
+      en: routeUrl(page.key, 'en'),
+      'x-default': routeUrl(page.key, 'en'),
+    }
+    for (const locale of ['da', 'en'] as const) {
+      entries.push({
+        url: routeUrl(page.key, locale),
         lastModified: new Date(),
-        changeFrequency: page.changeFreq,
+        changeFrequency: page.changeFrequency,
         priority: page.priority,
-        alternates: {
-          languages: {
-            'da': page.da === '' ? `${baseUrl}/da` : `${baseUrl}/da${page.da}`,
-            'en': page.en === '' ? `${baseUrl}/en` : `${baseUrl}/en${page.en}`,
-            'x-default': page.en === '' ? `${baseUrl}/en` : `${baseUrl}/en${page.en}`,
-          },
-        },
+        alternates: { languages },
       })
     }
-  })
+  }
 
-  return sitemapEntries
+  return entries
 }
-
