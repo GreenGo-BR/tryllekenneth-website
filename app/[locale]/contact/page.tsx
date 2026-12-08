@@ -231,7 +231,7 @@ export default function Contact() {
                       <option value="adult-party">{t('contactPage.familyEvent')}</option>
                       <option value="corporate">{t('contactPage.corporateEvent')}</option>
                       <option value="close-up">{t('contactPage.closeUpOption')}</option>
-                      <option value="santa">{t('contactPage.weddingEvent')}</option>
+                      <option value="wedding">{t('contactPage.weddingEvent')}</option>
                       <option value="other">{t('contactPage.otherEvent')}</option>
                     </select>
                   </div>

@@ -4,7 +4,7 @@ export interface StructuredDataProps {
   locale: string;
 }
 
-const baseUrl = 'https://tryllekenneth.dk';
+const baseUrl = 'https://www.tryllekenneth.dk';
 
 export const PersonSchema = (locale: string) => ({
   '@context': 'https://schema.org',

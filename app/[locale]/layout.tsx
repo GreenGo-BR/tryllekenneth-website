@@ -9,9 +9,8 @@ import {
   PerformerSchema,
   OrganizationSchema,
   WebsiteSchema,
-  FAQSchema,
 } from '@/lib/structured-data';
-import { generateLocaleMetadata } from '@/lib/metadata';
+import { buildRouteMetadata } from '@/lib/seo-routes';
 import type { Metadata } from 'next';
 
 const locales = ['en', 'da'];
@@ -32,7 +31,8 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     return {};
   }
 
-  return generateLocaleMetadata(locale as 'en' | 'da');
+  // Homepage metadata; inner pages override it with their own layout or page metadata.
+  return buildRouteMetadata('home', locale);
 }
 
 export default async function LocaleLayout({
@@ -55,7 +55,6 @@ export default async function LocaleLayout({
     PerformerSchema(locale),
     OrganizationSchema(locale),
     WebsiteSchema(locale),
-    FAQSchema(locale),
   ];
 
   return (
